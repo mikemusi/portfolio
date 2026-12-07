@@ -423,6 +423,53 @@
       box-shadow: inset 0 0 0 2px var(--focus);
     }
 
+    /* Success state */
+    .card-success[hidden] {
+      display: none;
+    }
+
+    .request-card.is-leaving .request-form,
+    .request-card.is-leaving > .card-title,
+    .request-card.is-leaving > .card-hairline {
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    .request-card.is-resizing {
+      overflow: hidden;
+      transition: height 550ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-success {
+      transition: opacity 450ms ease, transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-success.is-entering {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    .card-success {
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .success-text {
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .request-card.is-done .request-form,
+    .request-card.is-done > .card-title,
+    .request-card.is-done > .card-hairline {
+      display: none;
+    }
+
     /* Footer */
     .footer {
       min-height: 64px;
@@ -580,6 +627,9 @@
         </section>
 
         <section class="request-card" id="request-card" aria-labelledby="card-heading">
+          <div class="card-success" id="card-success" hidden>
+            <p class="success-text">Thanks<span id="success-name"></span>, your conversation has started.</p>
+          </div>
           <h2 class="card-title" id="card-heading">Start a free conversation today</h2>
           <div class="card-hairline" aria-hidden="true"></div>
 
@@ -674,6 +724,46 @@
           updateCount();
         }
 
+        var successBox = document.getElementById('card-success');
+        var showSuccess = function (name, email, animate) {
+          var first = String(name || '').trim().split(/\s+/)[0];
+          document.getElementById('success-name').textContent = first ? ' ' + first : '';
+          var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!animate || still) {
+            successBox.hidden = false;
+            card.classList.add('is-done', 'is-in-view');
+            return;
+          }
+          // 1. fade the form out
+          var startH = card.offsetHeight;
+          card.style.height = startH + 'px';
+          card.classList.add('is-leaving');
+          setTimeout(function () {
+            // 2. swap in the thank-you line (invisible) and measure its height
+            card.classList.add('is-done');
+            successBox.hidden = false;
+            successBox.classList.add('is-entering');
+            card.style.height = 'auto';
+            var endH = card.offsetHeight;
+            card.style.height = startH + 'px';
+            void card.offsetHeight;
+            // 3. shrink the card smoothly, then fade the line in
+            card.classList.add('is-resizing');
+            card.style.height = endH + 'px';
+            setTimeout(function () {
+              successBox.classList.remove('is-entering');
+            }, 250);
+            setTimeout(function () {
+              card.classList.remove('is-resizing', 'is-leaving');
+              card.style.height = '';
+            }, 700);
+          }, 300);
+        };
+        // Preview of the thank-you screen: add #sent to the address.
+        if (location.hash === '#sent') {
+          showSuccess('Jordan Lee', 'jordan@mainstreetbakery.com');
+        }
+
         var form = document.getElementById('prompt-form');
         var status = document.getElementById('form-status');
         if (form && status) {
@@ -712,7 +802,9 @@
               .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
               .then(function (res) {
                 if (!res.ok || res.j.success === false) { throw new Error('send failed'); }
-                status.textContent = 'Your request has been sent.';
+                status.textContent = '';
+                status.classList.remove('is-visible');
+                showSuccess(payload.name, payload.email, true);
                 form.reset();
                 if (charCount) {
                   charCount.textContent = '0/500';
