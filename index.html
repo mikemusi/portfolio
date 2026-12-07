@@ -1,577 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mike Musi — Builder of Things That Matter</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤓</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI for Your Business</title>
+<meta name="claude:search" content="A one-screen landing page for a small-business AI consultant. A visitor reads one line, fills in their name, email, business and a short note, and presses Send to email the consultant that they are interested. Clean pale pink page with a bold headline and a single calm form card, like a contact or lead capture page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --coral: #FF6B6B;
-    --yellow: #FFDD57;
-    --teal: #00D4AA;
-    --blue: #4ECDC4;
-    --purple: #7C5CFC;
-    --navy: #1A1A2E;
-    --off-white: #FAFAFA;
-    --card-1: #FF6B6B;
-    --card-2: #FFDD57;
-    --card-3: #4ECDC4;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Outfit', sans-serif;
-    background: var(--navy);
-    color: var(--off-white);
-    overflow-x: hidden;
-  }
-
-  /* ========== NAV ========== */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    backdrop-filter: blur(12px);
-    background: rgba(26, 26, 46, 0.8);
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  .nav-logo {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: 1.4rem;
-    letter-spacing: -0.5px;
-    color: var(--yellow);
-  }
-
-  .nav-links { display: flex; gap: 32px; }
-
-  .nav-links a {
-    color: rgba(255,255,255,0.7);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
-    transition: color 0.3s;
-    position: relative;
-  }
-
-  .nav-links a::after {
-    content: '';
-    position: absolute;
-    bottom: -4px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--teal);
-    transition: width 0.3s;
-  }
-
-  .nav-links a:hover { color: #fff; }
-  .nav-links a:hover::after { width: 100%; }
-
-  /* ========== HERO ========== */
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 120px 40px 80px;
-    position: relative;
-  }
-
-  .hero-shapes {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .shape {
-    position: absolute;
-    border-radius: 50%;
-    opacity: 0.15;
-    filter: blur(80px);
-    animation: float 8s ease-in-out infinite;
-  }
-
-  .shape-1 {
-    width: 500px; height: 500px;
-    background: var(--coral);
-    top: -100px; left: -100px;
-    animation-delay: 0s;
-  }
-
-  .shape-2 {
-    width: 400px; height: 400px;
-    background: var(--teal);
-    bottom: -50px; right: -50px;
-    animation-delay: -3s;
-  }
-
-  .shape-3 {
-    width: 300px; height: 300px;
-    background: var(--yellow);
-    top: 40%; left: 60%;
-    animation-delay: -5s;
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(30px, -30px) scale(1.05); }
-    66% { transform: translate(-20px, 20px) scale(0.95); }
-  }
-
-  .hero-label {
-    font-size: 0.85rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    color: var(--teal);
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.3s;
-  }
-
-  .hero h1 {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    line-height: 0.95;
-    letter-spacing: -3px;
-    margin-bottom: 24px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.5s;
-  }
-
-  .hero h1 .highlight {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--coral), var(--yellow));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .hero-sub {
-    font-size: clamp(1.1rem, 2vw, 1.35rem);
-    color: rgba(255,255,255,0.6);
-    max-width: 550px;
-    line-height: 1.6;
-    margin-bottom: 40px;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.7s;
-  }
-
-  .hero-cta {
-    display: inline-block;
-    padding: 16px 40px;
-    background: var(--coral);
-    color: var(--navy);
-    font-family: 'Outfit', sans-serif;
-    font-weight: 700;
-    font-size: 1.05rem;
-    text-decoration: none;
-    border-radius: 60px;
-    transition: transform 0.3s, box-shadow 0.3s;
-    opacity: 0;
-    animation: fadeUp 0.8s ease forwards 0.9s;
-  }
-
-  .hero-cta:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 40px rgba(255, 107, 107, 0.4);
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  /* ========== ABOUT ========== */
-  .about {
-    padding: 120px 40px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .about-inner {
-    max-width: 800px;
-    position: relative;
-  }
-
-  .section-tag {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 5px;
-    color: var(--yellow);
-    margin-bottom: 20px;
-    display: inline-block;
-    padding: 6px 16px;
-    border: 2px solid var(--yellow);
-    border-radius: 30px;
-  }
-
-  .about h2 {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.2;
-    margin-bottom: 24px;
-    letter-spacing: -1px;
-  }
-
-  .about p {
-    font-size: 1.15rem;
-    color: rgba(255,255,255,0.7);
-    line-height: 1.8;
-    max-width: 640px;
-  }
-
-  .about .traits {
-    display: flex;
-    gap: 12px;
-    margin-top: 32px;
-    flex-wrap: wrap;
-  }
-
-  .trait {
-    padding: 10px 20px;
-    border-radius: 40px;
-    font-weight: 700;
-    font-size: 0.85rem;
-    letter-spacing: 0.5px;
-    color: var(--navy);
-    transition: transform 0.3s;
-  }
-
-  .trait:hover { transform: scale(1.08) rotate(-2deg); }
-
-  .trait:nth-child(1) { background: var(--coral); }
-  .trait:nth-child(2) { background: var(--yellow); }
-  .trait:nth-child(3) { background: var(--teal); }
-
-  /* ========== PROJECTS ========== */
-  .projects {
-    padding: 100px 40px 140px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .projects-header {
-    text-align: center;
-    margin-bottom: 70px;
-  }
-
-  .projects-header h2 {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2rem, 4vw, 3rem);
-    letter-spacing: -1px;
-    margin-top: 20px;
-  }
-
-  .cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 28px;
-  }
-
-  .card {
-    border-radius: 24px;
-    padding: 40px 32px 36px;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s;
-    min-height: 360px;
-    display: flex;
-    flex-direction: column;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, transparent 30%, rgba(0,0,0,0.15) 100%);
-    z-index: 1;
-  }
-
-  .card:hover {
-    transform: translateY(-12px) rotate(-1deg);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.4);
-  }
-
-  .card-1 { background: var(--card-1); color: #fff; }
-  .card-2 { background: var(--card-2); color: var(--navy); }
-  .card-3 { background: var(--card-3); color: var(--navy); }
-
-  .card-emoji {
-    font-size: 3rem;
-    margin-bottom: 20px;
-    z-index: 2;
-    transition: transform 0.4s;
-    display: inline-block;
-  }
-
-  .card:hover .card-emoji {
-    transform: scale(1.2) rotate(10deg);
-  }
-
-  .card-number {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: 6rem;
-    position: absolute;
-    top: -10px;
-    right: 20px;
-    opacity: 0.12;
-    z-index: 0;
-    line-height: 1;
-  }
-
-  .card h3 {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: 1.6rem;
-    letter-spacing: -0.5px;
-    margin-bottom: 12px;
-    z-index: 2;
-    position: relative;
-  }
-
-  .card p {
-    font-size: 1rem;
-    line-height: 1.6;
-    opacity: 0.85;
-    z-index: 2;
-    position: relative;
-    flex-grow: 1;
-  }
-
-  .card-tag {
-    display: inline-block;
-    margin-top: 20px;
-    padding: 8px 18px;
-    border-radius: 30px;
-    font-weight: 700;
-    font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    z-index: 2;
-    position: relative;
-    transition: transform 0.3s;
-  }
-
-  .card-1 .card-tag { background: rgba(255,255,255,0.25); color: #fff; }
-  .card-2 .card-tag { background: rgba(26,26,46,0.15); color: var(--navy); }
-  .card-3 .card-tag { background: rgba(26,26,46,0.15); color: var(--navy); }
-
-  .card:hover .card-tag { transform: translateX(6px); }
-
-  /* ========== CARD DECORATIVE SHAPES ========== */
-  .card-shape {
-    position: absolute;
-    border-radius: 50%;
-    z-index: 0;
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
-
-  .card:hover .card-shape { transform: scale(1.3) translate(10px, -10px); }
-
-  .card-1 .card-shape {
-    width: 120px; height: 120px;
-    background: rgba(255,255,255,0.15);
-    bottom: -30px; right: -30px;
-  }
-
-  .card-2 .card-shape {
-    width: 100px; height: 100px;
-    background: rgba(26,26,46,0.08);
-    bottom: -20px; right: -20px;
-  }
-
-  .card-3 .card-shape {
-    width: 140px; height: 140px;
-    background: rgba(26,26,46,0.08);
-    bottom: -40px; right: -40px;
-  }
-
-  /* ========== FOOTER ========== */
-  footer {
-    text-align: center;
-    padding: 40px;
-    color: rgba(255,255,255,0.3);
-    font-size: 0.85rem;
-    border-top: 1px solid rgba(255,255,255,0.06);
-  }
-
-  footer span { color: var(--coral); }
-
-  /* ========== SCROLL ANIMATIONS ========== */
-  .reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .card.reveal:nth-child(1) { transition-delay: 0.1s; }
-  .card.reveal:nth-child(2) { transition-delay: 0.25s; }
-  .card.reveal:nth-child(3) { transition-delay: 0.4s; }
-
-  /* ========== RESPONSIVE ========== */
-  @media (max-width: 768px) {
-    nav { padding: 16px 20px; }
-    .nav-links { gap: 20px; }
-    .hero { padding: 100px 24px 60px; }
-    .about { padding: 80px 24px; }
-    .projects { padding: 60px 24px 100px; }
-    .cards { grid-template-columns: 1fr; }
-    .traits { justify-content: center; }
-  }
+/* VOICE occasion: a quiet, confident invitation, not a sales pitch
+   IDEA a handwritten note card slid across a counter: one line, one card to fill in
+   PICTURE the form card itself, large and calm, the only object on the page
+   COLOUR pale pink ground, warm ink, teal for the action, claret for the one accent
+   TYPE Libre Franklin 800 headline + Libre Franklin text
+   LAYOUT laptop: headline left, card right, ending together; phone: headline, then card */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5a4f4b,#c9b9b3);--card:light-dark(#ffffff,#2a201c);--edge:light-dark(#e9c6bc,#4a3a34);--teal:light-dark(#0d7680,#3fb3bd);--claret:light-dark(#990f3d,#ff7aa2);--on:light-dark(#ffffff,#0d1416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,6vw,80px) max(5vw,16px)}
+h1{font-weight:800;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
+.lead{font-size:19px;color:var(--soft);max-width:30em;margin:0}
+.mark{display:block;width:64px;height:6px;border-radius:3px;background:var(--claret);margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(22px,3.5vw,36px);box-shadow:0 1px 0 var(--edge),0 18px 40px -28px rgba(80,20,30,.35);transform:rotate(-.6deg)}
+.card h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+.card p.sub{margin:0 0 20px;color:var(--soft);font-size:15px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label span{font-weight:400;color:var(--soft)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--edge);border-radius:10px;padding:11px 13px;min-height:46px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:1px;border-color:var(--teal)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--teal);color:var(--on);font:inherit;font-weight:800;font-size:18px;cursor:pointer;transition:transform .12s ease,filter .12s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
+.err{color:var(--claret);font-size:14px;margin:8px 0 0;min-height:1em}
+.done{display:none}
+.done.on{display:block}
+form.off{display:none}
+.done h2{color:var(--teal)}
+.addr{font-weight:600;white-space:nowrap}
+.foot{font-size:13px;color:var(--soft);margin-top:18px}
+a{color:var(--teal)}
+@media (prefers-reduced-motion:reduce){.card{transform:none}button{transition:none}}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0}.card{transform:none}}
+@media(max-width:440px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<main class="wrap">
+  <section>
+    <span class="mark" aria-hidden="true"></span>
+    <h1>Use AI to improve your business. Ask me how.</h1>
+    <p class="lead">Leave your name and a line about your business, and I'll get back to you personally.</p>
+  </section>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo">MM</div>
-  <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-shapes">
-    <div class="shape shape-1"></div>
-    <div class="shape shape-2"></div>
-    <div class="shape shape-3"></div>
-  </div>
-  <div class="hero-label">Entrepreneur &bull; Builder &bull; Problem Solver</div>
-  <h1>Mike <span class="highlight">Musi</span></h1>
-  <p class="hero-sub">I build products people actually want to use. Less guesswork, more impact.</p>
-  <a href="#projects" class="hero-cta">See What I've Built &darr;</a>
-</section>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-  <div class="about-inner">
-    <div class="section-tag reveal">About Me</div>
-    <h2 class="reveal">I don't just ship code.<br>I ship <em>solutions</em>.</h2>
-    <p class="reveal">
-      I'm an entrepreneur who thinks in products, obsesses over customers, and lets the data do the talking. Whether it's helping athletes shave seconds off their race, distilling billion-dollar wisdom into something actually useful, or making sure you never buy the wrong gear again — I build things that solve real problems for real people.
-    </p>
-    <div class="traits reveal">
-      <span class="trait">Product-Minded</span>
-      <span class="trait">Customer-Obsessed</span>
-      <span class="trait">Analytically Driven</span>
+  <section class="card" aria-live="polite">
+    <form id="f" novalidate>
+      <h2>I'm interested</h2>
+      <p class="sub">Takes about 30 seconds.</p>
+      <div class="row">
+        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      </div>
+      <label for="biz">Your business <span>(optional)</span></label>
+      <input id="biz" name="biz" autocomplete="organization" placeholder="e.g. Main Street Bakery">
+      <label for="note">What would you like help with? <span>(optional)</span></label>
+      <textarea id="note" name="note" placeholder="e.g. answering customer emails faster"></textarea>
+      <p class="err" id="err" role="alert"></p>
+      <button type="submit" id="go">Send</button>
+      <p class="foot">Goes straight to my inbox. Or write to me at <a class="addr" id="addr1" href="#"></a>.</p>
+    </form>
+    <div class="done" id="done">
+      <h2 id="dh">Thanks, got it</h2>
+      <p id="dp">Your message is on its way to me. I'll reply to you personally, usually within a day.</p>
     </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section class="projects" id="projects">
-  <div class="projects-header">
-    <div class="section-tag reveal">Projects</div>
-    <h2 class="reveal">Things I've built<br>that I'm proud of.</h2>
-  </div>
-
-  <div class="cards">
-    <!-- Card 1 -->
-    <a href="https://triathlonpacecalculator.com/" target="_blank" rel="noopener" class="card card-1 reveal" style="text-decoration:none;color:inherit;">
-      <span class="card-number">01</span>
-      <div class="card-emoji">🏊‍♂️</div>
-      <h3>Triathlon Calculator</h3>
-      <p>Helping athletes plan their target race paces with precision. Swim, bike, run — dialed in before you even lace up.</p>
-      <span class="card-tag">View Project &rarr;</span>
-      <div class="card-shape"></div>
-    </a>
-
-    <!-- Card 2 -->
-    <div class="card card-2 reveal">
-      <span class="card-number">02</span>
-      <div class="card-emoji">📬</div>
-      <h3>Bezos Bangers (IN PROGRESS)</h3>
-      <p>A curated collection of Jeff Bezos's sharpest strategic insights, sourced straight from his legendary shareholder letters.</p>
-      <span class="card-tag">View Project &rarr;</span>
-      <div class="card-shape"></div>
-    </div>
-
-    <!-- Card 3 -->
-    <a href="/gearmatch.html" target="_blank" rel="noopener" class="card card-3 reveal" style="text-decoration:none;color:inherit;">
-      <span class="card-number">03</span>
-      <div class="card-emoji">🎯</div>
-      <h3>GearMatch</h3>
-      <p>Helping athletes find their best-fitting gear on the first try. Find local athletes with the same body measurements to swap and sell gear that's proven to fit.</p>
-      <span class="card-tag">View Project &rarr;</span>
-      <div class="card-shape"></div>
-    </a>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <p>Built with care by <span>Mike Musi</span> &bull; 2026</p>
-</footer>
-
+  </section>
+</main>
 <script>
-  // Scroll reveal
-  const reveals = document.querySelectorAll('.reveal');
+{
+  // The address that receives interest emails.
+  const TO = "mike@mikemusi.com";
+  // Free form service that turns a submission into an email to TO.
+  const ENDPOINT = "https://formsubmit.co/ajax/" + TO;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.15 });
+  const f = document.getElementById("f");
+  const err = document.getElementById("err");
+  const go = document.getElementById("go");
+  const done = document.getElementById("done");
+  const a1 = document.getElementById("addr1");
+  a1.textContent = TO;
+  a1.href = "mailto:" + TO + "?subject=" + encodeURIComponent("Interested in AI help for my business");
 
-  reveals.forEach(el => observer.observe(el));
+  const show = (h, p) => {
+    if (h) document.getElementById("dh").textContent = h;
+    if (p) document.getElementById("dp").textContent = p;
+    f.classList.add("off");
+    done.classList.add("on");
+  };
 
-  // Parallax on hero shapes
-  document.addEventListener('mousemove', (e) => {
-    const shapes = document.querySelectorAll('.shape');
-    const x = (e.clientX / window.innerWidth - 0.5) * 2;
-    const y = (e.clientY / window.innerHeight - 0.5) * 2;
-
-    shapes[0].style.transform = `translate(${x * 20}px, ${y * 20}px)`;
-    shapes[1].style.transform = `translate(${x * -15}px, ${y * -15}px)`;
-    shapes[2].style.transform = `translate(${x * 25}px, ${y * -10}px)`;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const name = v("name"), email = v("email"), biz = v("biz"), note = v("note");
+    if (!name) { err.textContent = "Please add your name."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Please add a valid email so I can reply."; return; }
+    err.textContent = "";
+    const subject = "New lead: interested in AI help" + (biz ? " for " + biz : "");
+    go.disabled = true; go.textContent = "Sending...";
+    try {
+      const r = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ _subject: subject, _template: "table", _replyto: email, _captcha: "false",
+          Name: name, Email: email, Business: biz || "(not given)", "Wants help with": note || "(not given)" })
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || String(j.success) === "false") throw new Error(j.message || "failed");
+      show();
+    } catch (x) {
+      // Could not reach the form service: fall back to the visitor's email app.
+      const body = "Hi Mike,\n\nI'm interested in AI consulting support for my business.\n\nName: " + name + "\nEmail: " + email +
+        (biz ? "\nBusiness: " + biz : "") + (note ? "\nWhat I'd like help with: " + note : "");
+      try { window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body); } catch (y) {}
+      show("Almost done", "Your email app should have opened with your message ready, so just press send there. If nothing opened, email " + TO + ".");
+    } finally { go.disabled = false; go.textContent = "Send"; }
   });
-
-  // Tilt effect on cards
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
-      const y = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
-      card.style.transform = `translateY(-12px) perspective(800px) rotateY(${x}deg) rotateX(${y}deg)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-    });
-  });
+}
 </script>
-
 </body>
 </html>
