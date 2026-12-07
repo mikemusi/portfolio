@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>prompt — Use AI to Improve Your Business</title>
+  <title>Use AI to Improve Your Business</title>
+  <meta name="claude:search" content="A minimal light landing page on a soft pastel gradient that offers help using AI to improve a business. A centred one-line headline and a short line inviting a chat with an AI expert sit above a large white card titled Start a free conversation today, with a rounded form for name, email, business and what help is needed, and a Start Conversation button. Clean, quiet lead capture or contact page.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -36,6 +37,11 @@
 
     body {
       background-color: var(--bg-page);
+      background-image:
+        radial-gradient(ellipse 60% 50% at 12% 8%, rgba(196, 205, 255, 0.55), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 88% 18%, rgba(255, 214, 200, 0.5), transparent 70%),
+        radial-gradient(ellipse 70% 55% at 50% 100%, rgba(200, 236, 228, 0.45), transparent 70%);
+      background-attachment: fixed;
       color: var(--ink);
       min-height: 100vh;
     }
@@ -143,8 +149,8 @@
 
     /* Hero */
     .hero {
-      padding-top: 124px;
-      min-height: 352px;
+      padding-top: 120px;
+      padding-bottom: 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -157,7 +163,9 @@
       font-weight: 500;
       letter-spacing: -1.3px;
       color: var(--ink);
-      max-width: 900px;
+      white-space: nowrap;
+      font-size: min(48px, calc((100vw - 40px) / 14));
+      line-height: 1.2;
     }
 
     .hero-line-mask {
@@ -202,8 +210,8 @@
     .request-card {
       background-color: var(--bg-surface);
       border-radius: 24px;
-      min-height: 529px;
-      padding: 66px 96px 30px;
+      margin-bottom: 40px;
+      padding: 56px 96px 48px;
       opacity: 0;
       transform: translateY(24px);
       animation: cardArrive 800ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
@@ -216,10 +224,11 @@
     }
 
     .card-title {
-      font-size: 16px;
-      line-height: 22px;
+      font-size: 18px;
+      line-height: 24px;
       font-weight: 500;
       color: var(--ink);
+      text-align: left;
     }
 
     .card-head .text-link {
@@ -232,10 +241,11 @@
     }
 
     .card-hairline {
-      margin-top: 32px;
+      margin-top: 20px;
+      margin-bottom: 28px;
       height: 1px;
       width: 100%;
-      background-color: var(--hairline);
+      background-color: #e2e2e2;
       transform: scaleX(0);
       transform-origin: left center;
       transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1);
@@ -255,7 +265,7 @@
     }
 
     .request-form {
-      margin-top: 36px;
+      margin-top: 0;
     }
 
     .field-row {
@@ -264,6 +274,10 @@
       gap: 18px;
       opacity: 0;
       transition: opacity 400ms ease;
+    }
+
+    .field-row-2 {
+      grid-template-columns: 1fr;
     }
 
     .field-row + .field-row {
@@ -357,11 +371,11 @@
     }
 
     .card-footer {
-      margin-top: 24px;
+      margin-top: 28px;
       display: flex;
+      flex-direction: column-reverse;
       align-items: center;
-      justify-content: flex-end;
-      gap: 16px;
+      gap: 12px;
     }
 
     .form-status {
@@ -470,13 +484,12 @@
       }
 
       .hero {
-        padding-top: 72px;
-        min-height: 290px;
+        padding-top: 64px;
+        padding-bottom: 36px;
       }
 
       .hero-headline {
-        font-size: 38px;
-        line-height: 44px;
+        letter-spacing: -0.5px;
       }
 
       .hero-promise {
@@ -484,8 +497,7 @@
       }
 
       .request-card {
-        padding: 36px 20px 24px;
-        min-height: 0;
+        padding: 28px 20px 28px;
       }
 
       .card-note {
@@ -503,7 +515,8 @@
       }
 
       .submit-btn {
-        width: 140px;
+        width: auto;
+        min-width: 190px;
       }
     }
 
@@ -557,31 +570,18 @@
 <body>
   <div class="page" id="top">
     <div class="container">
-      <header class="topbar">
-        <a href="#top" class="wordmark">prompt</a>
-        <nav class="nav" aria-label="Account">
-          <a href="#request-card" class="text-link">Log In</a>
-          <a href="#request-card" class="pill-btn">Sign Up</a>
-        </nav>
-      </header>
 
       <main>
         <section class="hero" aria-labelledby="hero-heading">
           <h1 class="hero-headline" id="hero-heading">
-            <span class="hero-line-mask"><span class="hero-line hero-line-1">Use AI to Improve</span></span>
-            <span class="hero-line-mask"><span class="hero-line hero-line-2">Your Business</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-1">AI can improve your business</span></span>
           </h1>
-          <p class="hero-promise">Get a custom AI prompt to help you solve business challenges, manage tasks, and make better decisions.</p>
-          <a href="#request-card" class="pill-btn hero-cta">Learn More</a>
+          <p class="hero-promise">Chat with an AI expert to see how.</p>
         </section>
 
         <section class="request-card" id="request-card" aria-labelledby="card-heading">
-          <div class="card-head">
-            <h2 class="card-title" id="card-heading">Request a Prompt</h2>
-            <a href="#request-card" class="text-link">Log In</a>
-          </div>
+          <h2 class="card-title" id="card-heading">Start a free conversation today</h2>
           <div class="card-hairline" aria-hidden="true"></div>
-          <p class="card-note">Get a custom AI prompt to help solve business challenges, manage tasks, and make better decisions.</p>
 
           <form class="request-form" id="prompt-form" novalidate>
             <div class="field-row field-row-1">
@@ -615,14 +615,6 @@
                 autocomplete="organization"
                 required
               >
-              <input
-                type="text"
-                name="business_location"
-                class="field-input"
-                placeholder="Business Location"
-                aria-label="Business Location"
-                autocomplete="address-level2"
-              >
             </div>
 
             <div class="textarea-wrap">
@@ -640,16 +632,12 @@
 
             <div class="card-footer">
               <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
-              <button type="submit" class="submit-btn">Send Message</button>
+              <button type="submit" class="submit-btn">Start Conversation</button>
             </div>
           </form>
         </section>
       </main>
 
-      <footer class="footer">
-        <span>Prompt &copy; 2024</span>
-        <a href="#request-card" class="footer-link">Contact</a>
-      </footer>
     </div>
   </div>
 
@@ -711,7 +699,6 @@
               name: fd.get('name'),
               email: fd.get('email'),
               business: biz,
-              location: fd.get('business_location') || '(not given)',
               'needs help with': fd.get('help')
             };
             status.textContent = 'Sending...';
