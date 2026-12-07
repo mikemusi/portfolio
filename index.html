@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI for Your Business</title>
-<meta name="claude:search" content="A one-screen landing page for a small-business AI consultant. A visitor reads one line, fills in their name, email, business and a short note, and presses Send to email the consultant that they are interested. Clean centred page with a bold headline above a single calm form card, like a contact or lead capture page.">
+<meta name="claude:search" content="A one-screen landing page for a small-business AI consultant. A visitor reads one line and fills in their name, email, business and a short note, and presses Send to email the consultant that they are interested. Clean light page with one bold headline above a single form card, like a contact or lead capture page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -14,16 +14,13 @@
    COLOUR clean white / deep ink night, one accent (indigo) used for bar, button, links and focus
    TYPE Libre Franklin 800 headline + Libre Franklin text
    LAYOUT one centred column: bar, headline, line, card */
-:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#121317);--ink:light-dark(#15161a,#f2f2f4);--soft:light-dark(#5b5e66,#a9acb6);--card:light-dark(#ffffff,#1b1d23);--edge:light-dark(#e2e3e7,#2d3038);--acc:light-dark(#3a4ee0,#8b98ff);--on:light-dark(#ffffff,#0f1120)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f7f7f5;--ink:#15161a;--soft:#5b5e66;--card:#ffffff;--edge:#e2e3e7;--acc:#3a4ee0;--on:#ffffff}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.wrap{max-width:640px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(28px,4vw,44px);padding:clamp(36px,7vw,88px) max(5vw,16px);text-align:center}
-h1{font-weight:800;font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
-.lead{font-size:19px;color:var(--soft);max-width:30em;margin:0 auto;text-wrap:balance}
-.mark{display:block;width:56px;height:5px;border-radius:3px;background:var(--acc);margin:0 auto 26px}
-.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(22px,4vw,36px);box-shadow:0 20px 44px -30px rgba(20,24,60,.35);text-align:left}
+.wrap{max-width:1000px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(28px,4vw,44px);padding:clamp(36px,7vw,88px) max(5vw,16px);text-align:center}
+h1{font-weight:800;font-size:min(52px,calc((100vw - 40px) / 17));line-height:1.1;letter-spacing:-.025em;margin:0;white-space:nowrap}
+.card{width:100%;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(22px,4vw,36px);box-shadow:0 20px 44px -30px rgba(20,24,60,.35);text-align:left}
 .card h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
 .card p.sub{margin:0 0 18px;color:var(--soft);font-size:15px}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
@@ -35,7 +32,7 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in s
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
 button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--on);font:inherit;font-weight:800;font-size:18px;cursor:pointer;transition:transform .12s ease,filter .12s}
 button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}button:disabled{opacity:.7;cursor:default}
-.err{color:light-dark(#b3261e,#ff8a80);font-size:14px;margin:8px 0 0;min-height:1em}
+.err{color:#b3261e;font-size:14px;margin:8px 0 0;min-height:1em}
 .done{display:none;text-align:center}
 .done.on{display:block}
 form.off{display:none}
@@ -47,17 +44,11 @@ a{color:var(--acc)}
 </head>
 <body>
 <main class="wrap">
-  <section>
-    <span class="mark" aria-hidden="true"></span>
-    <h1>Use AI to improve your business. Ask me how.</h1>
-    <p class="lead">Leave your name and a line about your business, and I'll get back to you personally.</p>
-  </section>
+  <h1>Use AI to improve your business.</h1>
 
   <section class="card" aria-live="polite">
     <form id="f" novalidate>
-      <h2>I'm interested</h2>
-      <p class="sub">Takes about 30 seconds.</p>
-      <div class="row">
+      <div class="row" style="margin-top:-14px">
         <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
         <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
       </div>
