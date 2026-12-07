@@ -4,46 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI for Your Business</title>
-<meta name="claude:search" content="A one-screen landing page for a small-business AI consultant. A visitor reads one line, fills in their name, email, business and a short note, and presses Send to email the consultant that they are interested. Clean pale pink page with a bold headline and a single calm form card, like a contact or lead capture page.">
+<meta name="claude:search" content="A one-screen landing page for a small-business AI consultant. A visitor reads one line, fills in their name, email, business and a short note, and presses Send to email the consultant that they are interested. Clean centred page with a bold headline above a single calm form card, like a contact or lead capture page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion: a quiet, confident invitation, not a sales pitch
-   IDEA a handwritten note card slid across a counter: one line, one card to fill in
-   PICTURE the form card itself, large and calm, the only object on the page
-   COLOUR pale pink ground, warm ink, teal for the action, claret for the one accent
+/* VOICE quiet, confident invitation
+   IDEA a single note card under one line: read, then fill in
+   PICTURE the form card itself, centred under the headline
+   COLOUR clean white / deep ink night, one accent (indigo) used for bar, button, links and focus
    TYPE Libre Franklin 800 headline + Libre Franklin text
-   LAYOUT laptop: headline left, card right, ending together; phone: headline, then card */
-:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5a4f4b,#c9b9b3);--card:light-dark(#ffffff,#2a201c);--edge:light-dark(#e9c6bc,#4a3a34);--teal:light-dark(#0d7680,#3fb3bd);--claret:light-dark(#990f3d,#ff7aa2);--on:light-dark(#ffffff,#0d1416)}
+   LAYOUT one centred column: bar, headline, line, card */
+:root{color-scheme:light dark;--bg:light-dark(#f7f7f5,#121317);--ink:light-dark(#15161a,#f2f2f4);--soft:light-dark(#5b5e66,#a9acb6);--card:light-dark(#ffffff,#1b1d23);--edge:light-dark(#e2e3e7,#2d3038);--acc:light-dark(#3a4ee0,#8b98ff);--on:light-dark(#ffffff,#0f1120)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{min-height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.wrap{max-width:1100px;margin:0 auto;min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,6vw,80px) max(5vw,16px)}
-h1{font-weight:800;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.025em;margin:0 0 20px;text-wrap:balance}
-.lead{font-size:19px;color:var(--soft);max-width:30em;margin:0}
-.mark{display:block;width:64px;height:6px;border-radius:3px;background:var(--claret);margin-bottom:28px}
-.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(22px,3.5vw,36px);box-shadow:0 1px 0 var(--edge),0 18px 40px -28px rgba(80,20,30,.35);transform:rotate(-.6deg)}
+.wrap{max-width:640px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(28px,4vw,44px);padding:clamp(36px,7vw,88px) max(5vw,16px);text-align:center}
+h1{font-weight:800;font-size:clamp(38px,6vw,60px);line-height:1.04;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:19px;color:var(--soft);max-width:30em;margin:0 auto;text-wrap:balance}
+.mark{display:block;width:56px;height:5px;border-radius:3px;background:var(--acc);margin:0 auto 26px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(22px,4vw,36px);box-shadow:0 20px 44px -30px rgba(20,24,60,.35);text-align:left}
 .card h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
-.card p.sub{margin:0 0 20px;color:var(--soft);font-size:15px}
+.card p.sub{margin:0 0 18px;color:var(--soft);font-size:15px}
 label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
 label span{font-weight:400;color:var(--soft)}
 input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--edge);border-radius:10px;padding:11px 13px;min-height:46px}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
 textarea{min-height:96px;resize:vertical}
-input:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--teal) 45%,transparent);outline-offset:1px;border-color:var(--teal)}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:1px;border-color:var(--acc)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
-button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--teal);color:var(--on);font:inherit;font-weight:800;font-size:18px;cursor:pointer;transition:transform .12s ease,filter .12s}
-button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}
-.err{color:var(--claret);font-size:14px;margin:8px 0 0;min-height:1em}
-.done{display:none}
+button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--on);font:inherit;font-weight:800;font-size:18px;cursor:pointer;transition:transform .12s ease,filter .12s}
+button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}button:disabled{opacity:.7;cursor:default}
+.err{color:light-dark(#b3261e,#ff8a80);font-size:14px;margin:8px 0 0;min-height:1em}
+.done{display:none;text-align:center}
 .done.on{display:block}
 form.off{display:none}
-.done h2{color:var(--teal)}
-.addr{font-weight:600;white-space:nowrap}
-.foot{font-size:13px;color:var(--soft);margin-top:18px}
-a{color:var(--teal)}
-@media (prefers-reduced-motion:reduce){.card{transform:none}button{transition:none}}
-@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);align-items:start;min-height:0}.card{transform:none}}
+.done h2{color:var(--acc)}
+a{color:var(--acc)}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
 @media(max-width:440px){.row{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -69,7 +67,6 @@ a{color:var(--teal)}
       <textarea id="note" name="note" placeholder="e.g. answering customer emails faster"></textarea>
       <p class="err" id="err" role="alert"></p>
       <button type="submit" id="go">Send</button>
-      <p class="foot">Goes straight to my inbox. Or write to me at <a class="addr" id="addr1" href="#"></a>.</p>
     </form>
     <div class="done" id="done">
       <h2 id="dh">Thanks, got it</h2>
@@ -90,9 +87,6 @@ a{color:var(--teal)}
   const err = document.getElementById("err");
   const go = document.getElementById("go");
   const done = document.getElementById("done");
-  const a1 = document.getElementById("addr1");
-  a1.textContent = TO;
-  a1.href = "mailto:" + TO + "?subject=" + encodeURIComponent("Interested in AI help for my business");
 
   const show = (h, p) => {
     if (h) document.getElementById("dh").textContent = h;
