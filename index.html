@@ -1,120 +1,751 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI for Your Business</title>
-<meta name="claude:search" content="A one-screen landing page for a small-business AI consultant. A visitor reads one line and fills in their name, email, business and a short note, and presses Send to email the consultant that they are interested. Clean light page with one bold headline above a single form card, like a contact or lead capture page.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE quiet, confident invitation
-   IDEA a single note card under one line: read, then fill in
-   PICTURE the form card itself, centred under the headline
-   COLOUR clean white / deep ink night, one accent (indigo) used for bar, button, links and focus
-   TYPE Libre Franklin 800 headline + Libre Franklin text
-   LAYOUT one centred column: bar, headline, line, card */
-:root{color-scheme:light;--bg:#f7f7f5;--ink:#15161a;--soft:#5b5e66;--card:#ffffff;--edge:#e2e3e7;--acc:#3a4ee0;--on:#ffffff}
-*{box-sizing:border-box;min-width:0}
-html,body{min-height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-.wrap{max-width:1000px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(28px,4vw,44px);padding:clamp(36px,7vw,88px) max(5vw,16px);text-align:center}
-h1{font-weight:800;font-size:min(52px,calc((100vw - 40px) / 17));line-height:1.1;letter-spacing:-.025em;margin:0;white-space:nowrap}
-.card{width:100%;max-width:560px;margin:0 auto;background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(22px,4vw,36px);box-shadow:0 20px 44px -30px rgba(20,24,60,.35);text-align:left}
-.card h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
-.card p.sub{margin:0 0 18px;color:var(--soft);font-size:15px}
-label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
-label span{font-weight:400;color:var(--soft)}
-input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1.5px solid var(--edge);border-radius:10px;padding:11px 13px;min-height:46px}
-input::placeholder,textarea::placeholder{color:var(--soft);opacity:.75}
-textarea{min-height:96px;resize:vertical}
-input:focus,textarea:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 40%,transparent);outline-offset:1px;border-color:var(--acc)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
-button{margin-top:22px;width:100%;min-height:52px;border:0;border-radius:12px;background:var(--acc);color:var(--on);font:inherit;font-weight:800;font-size:18px;cursor:pointer;transition:transform .12s ease,filter .12s}
-button:hover{filter:brightness(1.08)}button:active{transform:translateY(1px)}button:disabled{opacity:.7;cursor:default}
-.err{color:#b3261e;font-size:14px;margin:8px 0 0;min-height:1em}
-.done{display:none;text-align:center}
-.done.on{display:block}
-form.off{display:none}
-.done h2{color:var(--acc)}
-a{color:var(--acc)}
-@media (prefers-reduced-motion:reduce){button{transition:none}}
-@media(max-width:440px){.row{grid-template-columns:minmax(0,1fr)}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>prompt — Use AI to Improve Your Business</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f7f7f7;
+      --bg-surface: #ffffff;
+      --ink: #292929;
+      --muted: #aaaaaa;
+      --hairline: #eeeeee;
+      --border: #ececec;
+      --focus: #292929;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .page {
+      width: 100%;
+      padding: 16px 20px 20px;
+    }
+
+    .container {
+      max-width: 1024px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    /* Top bar */
+    .topbar {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wordmark {
+      font-size: 20px;
+      line-height: 24px;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .text-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 38px;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .text-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8px;
+      height: 1px;
+      background-color: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .text-link:hover::after,
+    .text-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .text-link:focus-visible {
+      outline: none;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 38px;
+      padding: 9px 20px;
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 120ms ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .pill-btn:active {
+      transform: translateY(1px);
+    }
+
+    .pill-btn:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--focus);
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 124px;
+      min-height: 352px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-headline {
+      font-size: 48px;
+      line-height: 56px;
+      font-weight: 500;
+      letter-spacing: -1.3px;
+      color: var(--ink);
+      max-width: 900px;
+    }
+
+    .hero-line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .hero-line {
+      display: block;
+      transform: translateY(105%);
+      animation: revealLine 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .hero-line-1 {
+      animation-delay: 100ms;
+    }
+
+    .hero-line-2 {
+      animation-delay: 220ms;
+    }
+
+    .hero-promise {
+      margin-top: 18px;
+      max-width: 460px;
+      font-size: 16px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeRiseSmall 500ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+    }
+
+    .hero-cta {
+      margin-top: 20px;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: fadeRiseSmall 500ms cubic-bezier(0.22, 1, 0.36, 1) 450ms forwards;
+    }
+
+    /* Request card */
+    .request-card {
+      background-color: var(--bg-surface);
+      border-radius: 24px;
+      min-height: 529px;
+      padding: 66px 96px 30px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: cardArrive 800ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .card-head .text-link {
+      height: auto;
+      padding: 4px 0;
+    }
+
+    .card-head .text-link::after {
+      bottom: 2px;
+    }
+
+    .card-hairline {
+      margin-top: 32px;
+      height: 1px;
+      width: 100%;
+      background-color: var(--hairline);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 600ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    .request-card.is-in-view .card-hairline {
+      transform: scaleX(1);
+    }
+
+    .card-note {
+      margin-top: 30px;
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .request-form {
+      margin-top: 36px;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .field-row + .field-row {
+      margin-top: 24px;
+    }
+
+    .request-card.is-in-view .field-row-1 {
+      opacity: 1;
+      transition-delay: 120ms;
+    }
+
+    .request-card.is-in-view .field-row-2 {
+      opacity: 1;
+      transition-delay: 240ms;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px;
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      outline: none;
+      transition: box-shadow 150ms ease, border-color 150ms ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .field-input:focus {
+      box-shadow: inset 0 0 0 2px var(--focus);
+    }
+
+    .textarea-wrap {
+      position: relative;
+      margin-top: 24px;
+      opacity: 0;
+      transition: opacity 400ms ease;
+    }
+
+    .request-card.is-in-view .textarea-wrap {
+      opacity: 1;
+      transition-delay: 360ms;
+    }
+
+    .field-textarea {
+      width: 100%;
+      height: 95px;
+      padding: 12px 60px 12px 12px;
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 24px;
+      font-weight: 400;
+      color: var(--ink);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      resize: none;
+      outline: none;
+      display: block;
+      transition: box-shadow 150ms ease, border-color 150ms ease;
+    }
+
+    .field-textarea::placeholder {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .field-textarea:focus {
+      box-shadow: inset 0 0 0 2px var(--focus);
+    }
+
+    .char-count {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 13px;
+      line-height: 18px;
+      font-weight: 400;
+      color: var(--muted);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .card-footer {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+
+    .form-status {
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+      opacity: 0;
+      transition: opacity 200ms ease;
+    }
+
+    .form-status.is-visible {
+      opacity: 1;
+    }
+
+    .submit-btn {
+      width: 190px;
+      height: 40px;
+      padding: 10px 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 120ms ease;
+    }
+
+    .submit-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .submit-btn:active {
+      transform: translateY(1px);
+    }
+
+    .submit-btn:focus-visible {
+      outline: none;
+      box-shadow: inset 0 0 0 2px var(--focus);
+    }
+
+    /* Footer */
+    .footer {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink);
+    }
+
+    .footer-link {
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Keyframes */
+    @keyframes revealLine {
+      from {
+        transform: translateY(105%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeRiseSmall {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardArrive {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .page {
+        padding: 12px 16px 18px;
+      }
+
+      .hero {
+        padding-top: 72px;
+        min-height: 290px;
+      }
+
+      .hero-headline {
+        font-size: 38px;
+        line-height: 44px;
+      }
+
+      .hero-promise {
+        max-width: 360px;
+      }
+
+      .request-card {
+        padding: 36px 20px 24px;
+        min-height: 0;
+      }
+
+      .card-note {
+        font-size: 15px;
+        line-height: 23px;
+      }
+
+      .field-row {
+        gap: 12px;
+      }
+
+      .field-textarea {
+        font-size: 14px;
+        line-height: 21px;
+      }
+
+      .submit-btn {
+        width: 140px;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-line,
+      .hero-promise,
+      .hero-cta,
+      .request-card {
+        animation: none;
+        opacity: 1;
+        transform: none;
+      }
+
+      .card-hairline {
+        transform: scaleX(1);
+        transition: none;
+      }
+
+      .field-row,
+      .textarea-wrap {
+        opacity: 1;
+        transition: none;
+      }
+
+      .text-link::after {
+        transition: none;
+      }
+
+      .pill-btn,
+      .submit-btn {
+        transition: border-color 150ms ease;
+      }
+
+      .pill-btn:active,
+      .submit-btn:active {
+        transform: none;
+      }
+
+      .field-input,
+      .field-textarea {
+        transition: box-shadow 150ms ease;
+      }
+    }
+  </style>
 </head>
 <body>
-<main class="wrap">
-  <h1>Use AI to improve your business.</h1>
+  <div class="page" id="top">
+    <div class="container">
+      <header class="topbar">
+        <a href="#top" class="wordmark">prompt</a>
+        <nav class="nav" aria-label="Account">
+          <a href="#request-card" class="text-link">Log In</a>
+          <a href="#request-card" class="pill-btn">Sign Up</a>
+        </nav>
+      </header>
 
-  <section class="card" aria-live="polite">
-    <form id="f" novalidate>
-      <div class="row" style="margin-top:-14px">
-        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required></div>
-        <div><label for="email">Your email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      </div>
-      <label for="biz">Your business <span>(optional)</span></label>
-      <input id="biz" name="biz" autocomplete="organization" placeholder="e.g. Main Street Bakery">
-      <label for="note">What would you like help with? <span>(optional)</span></label>
-      <textarea id="note" name="note" placeholder="e.g. answering customer emails faster"></textarea>
-      <p class="err" id="err" role="alert"></p>
-      <button type="submit" id="go">Send</button>
-    </form>
-    <div class="done" id="done">
-      <h2 id="dh">Thanks, got it</h2>
-      <p id="dp">Your message is on its way to me. I'll reply to you personally, usually within a day.</p>
+      <main>
+        <section class="hero" aria-labelledby="hero-heading">
+          <h1 class="hero-headline" id="hero-heading">
+            <span class="hero-line-mask"><span class="hero-line hero-line-1">Use AI to Improve</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-2">Your Business</span></span>
+          </h1>
+          <p class="hero-promise">Get a custom AI prompt to help you solve business challenges, manage tasks, and make better decisions.</p>
+          <a href="#request-card" class="pill-btn hero-cta">Learn More</a>
+        </section>
+
+        <section class="request-card" id="request-card" aria-labelledby="card-heading">
+          <div class="card-head">
+            <h2 class="card-title" id="card-heading">Request a Prompt</h2>
+            <a href="#request-card" class="text-link">Log In</a>
+          </div>
+          <div class="card-hairline" aria-hidden="true"></div>
+          <p class="card-note">Get a custom AI prompt to help solve business challenges, manage tasks, and make better decisions.</p>
+
+          <form class="request-form" id="prompt-form" novalidate>
+            <div class="field-row field-row-1">
+              <input
+                type="text"
+                name="name"
+                class="field-input"
+                placeholder="Your Name"
+                aria-label="Your Name"
+                autocomplete="name"
+                required
+              >
+              <input
+                type="email"
+                name="email"
+                class="field-input"
+                placeholder="Email"
+                aria-label="Email"
+                autocomplete="email"
+                required
+              >
+            </div>
+
+            <div class="field-row field-row-2">
+              <input
+                type="text"
+                name="business_name"
+                class="field-input"
+                placeholder="Business Name"
+                aria-label="Business Name"
+                autocomplete="organization"
+                required
+              >
+              <input
+                type="text"
+                name="business_location"
+                class="field-input"
+                placeholder="Business Location"
+                aria-label="Business Location"
+                autocomplete="address-level2"
+              >
+            </div>
+
+            <div class="textarea-wrap">
+              <textarea
+                name="help"
+                id="help-textarea"
+                class="field-textarea"
+                placeholder="What do you need help with?"
+                aria-label="What do you need help with?"
+                maxlength="500"
+                required
+              ></textarea>
+              <span class="char-count" id="char-count" aria-live="polite">0/500</span>
+            </div>
+
+            <div class="card-footer">
+              <span class="form-status" id="form-status" role="status" aria-live="polite"></span>
+              <button type="submit" class="submit-btn">Send Message</button>
+            </div>
+          </form>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>Prompt &copy; 2024</span>
+        <a href="#request-card" class="footer-link">Contact</a>
+      </footer>
     </div>
-  </section>
-</main>
-<script>
-{
-  // The address that receives interest emails.
-  const TO = "mike@mikemusi.com";
-  // Web3Forms access key (free, from web3forms.com). Messages go to the email it was created with.
-  // Until a key is set here, Send opens the visitor's email app instead.
-  const KEY = "aa5aff0e-033b-4fbb-9fa2-212132fbcce5";
-  const ENDPOINT = "https://api.web3forms.com/submit";
+  </div>
 
-  const f = document.getElementById("f");
-  const err = document.getElementById("err");
-  const go = document.getElementById("go");
-  const done = document.getElementById("done");
+  <script>
+    (function () {
+      try {
+        var card = document.getElementById('request-card');
+        if (card) {
+          if ('IntersectionObserver' in window) {
+            var observer = new IntersectionObserver(
+              function (entries) {
+                entries.forEach(function (entry) {
+                  if (entry.isIntersecting) {
+                    card.classList.add('is-in-view');
+                    observer.unobserve(card);
+                  }
+                });
+              },
+              { threshold: 0.12 }
+            );
+            observer.observe(card);
+          } else {
+            card.classList.add('is-in-view');
+          }
+        }
 
-  const show = (h, p) => {
-    if (h) document.getElementById("dh").textContent = h;
-    if (p) document.getElementById("dp").textContent = p;
-    f.classList.add("off");
-    done.classList.add("on");
-  };
+        var textarea = document.getElementById('help-textarea');
+        var charCount = document.getElementById('char-count');
+        if (textarea && charCount) {
+          var updateCount = function () {
+            charCount.textContent = textarea.value.length + '/500';
+          };
+          textarea.addEventListener('input', updateCount);
+          updateCount();
+        }
 
-  f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const v = id => document.getElementById(id).value.trim();
-    const name = v("name"), email = v("email"), biz = v("biz"), note = v("note");
-    if (!name) { err.textContent = "Please add your name."; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = "Please add a valid email so I can reply."; return; }
-    err.textContent = "";
-    const subject = "New lead: interested in AI help" + (biz ? " for " + biz : "");
-    go.disabled = true; go.textContent = "Sending...";
-    try {
-      if (!KEY) throw new Error("no key");
-      const r = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ access_key: KEY, subject: subject, from_name: "mikemusi.com", replyto: email,
-          name: name, email: email, business: biz || "(not given)", "wants help with": note || "(not given)" })
-      });
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) === "false") throw new Error(j.message || "failed");
-      show();
-    } catch (x) {
-      // Could not reach the form service: fall back to the visitor's email app.
-      const body = "Hi Mike,\n\nI'm interested in AI consulting support for my business.\n\nName: " + name + "\nEmail: " + email +
-        (biz ? "\nBusiness: " + biz : "") + (note ? "\nWhat I'd like help with: " + note : "");
-      try { window.location.href = "mailto:" + TO + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body); } catch (y) {}
-      show("Almost done", "Your email app should have opened with your message ready, so just press send there. If nothing opened, email " + TO + ".");
-    } finally { go.disabled = false; go.textContent = "Send"; }
-  });
-}
-</script>
+        var form = document.getElementById('prompt-form');
+        var status = document.getElementById('form-status');
+        if (form && status) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (!form.checkValidity()) {
+              var firstInvalid = form.querySelector(':invalid');
+              if (firstInvalid) {
+                firstInvalid.focus();
+              }
+              status.textContent = 'Please complete the required fields.';
+              status.classList.add('is-visible');
+              return;
+            }
+            var btn = form.querySelector('.submit-btn');
+            var fd = new FormData(form);
+            var biz = fd.get('business_name') || '';
+            var payload = {
+              access_key: 'aa5aff0e-033b-4fbb-9fa2-212132fbcce5',
+              subject: 'New lead from mikemusi.com' + (biz ? ': ' + biz : ''),
+              from_name: 'mikemusi.com',
+              replyto: fd.get('email'),
+              name: fd.get('name'),
+              email: fd.get('email'),
+              business: biz,
+              location: fd.get('business_location') || '(not given)',
+              'needs help with': fd.get('help')
+            };
+            status.textContent = 'Sending...';
+            status.classList.add('is-visible');
+            if (btn) { btn.disabled = true; }
+            fetch('https://api.web3forms.com/submit', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+              body: JSON.stringify(payload)
+            })
+              .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+              .then(function (res) {
+                if (!res.ok || res.j.success === false) { throw new Error('send failed'); }
+                status.textContent = 'Your request has been sent.';
+                form.reset();
+                if (charCount) {
+                  charCount.textContent = '0/500';
+                }
+              })
+              .catch(function () {
+                status.textContent = 'Something went wrong. Please email mike@mikemusi.com.';
+              })
+              .then(function () {
+                if (btn) { btn.disabled = false; }
+              });
+          });
+        }
+      } catch (err) {
+        var fallbackCard = document.getElementById('request-card');
+        if (fallbackCard) {
+          fallbackCard.classList.add('is-in-view');
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
