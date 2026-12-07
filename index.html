@@ -81,8 +81,10 @@ a{color:var(--teal)}
 {
   // The address that receives interest emails.
   const TO = "mike@mikemusi.com";
-  // Free form service that turns a submission into an email to TO.
-  const ENDPOINT = "https://formsubmit.co/ajax/" + TO;
+  // Web3Forms access key (free, from web3forms.com). Messages go to the email it was created with.
+  // Until a key is set here, Send opens the visitor's email app instead.
+  const KEY = "";
+  const ENDPOINT = "https://api.web3forms.com/submit";
 
   const f = document.getElementById("f");
   const err = document.getElementById("err");
@@ -109,11 +111,12 @@ a{color:var(--teal)}
     const subject = "New lead: interested in AI help" + (biz ? " for " + biz : "");
     go.disabled = true; go.textContent = "Sending...";
     try {
+      if (!KEY) throw new Error("no key");
       const r = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ _subject: subject, _template: "table", _replyto: email, _captcha: "false",
-          Name: name, Email: email, Business: biz || "(not given)", "Wants help with": note || "(not given)" })
+        body: JSON.stringify({ access_key: KEY, subject: subject, from_name: "mikemusi.com", replyto: email,
+          name: name, email: email, business: biz || "(not given)", "wants help with": note || "(not given)" })
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok || String(j.success) === "false") throw new Error(j.message || "failed");
